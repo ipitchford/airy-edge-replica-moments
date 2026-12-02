@@ -1,0 +1,445 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,enumitem,xcolor}
+\usepackage[hyperfootnotes=false]{hyperref}
+\definecolor{accent}{RGB}{112,51,86}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={What integer replicas determine at the Airy edge of JT gravity},
+  pdfauthor={Anonymous}}
+\urlstyle{same}
+\setlist{nosep,leftmargin=*}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Ai}{\operatorname{Ai}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Fext}{\mathcal F_{\rm ext}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\small\sffamily\color{accent} MATHEMATICAL PHYSICS\quad /\quad RESEARCH MANUSCRIPT}\par\vspace{8pt}
+{\LARGE\bfseries What integer replicas determine at the\\[3pt] Airy edge of JT gravity}\par\vspace{7pt}
+{\large Equal-length and lattice replica amplitudes do not fix the\\ quenched free energy; continuum amplitudes do}\par\vspace{9pt}
+{\normalsize Anonymous}\par\vspace{4pt}{\small DOI 10.5281/zenodo.24747834}
+\end{center}
+
+\begin{abstract}
+In a random-matrix description of a quantum system, the replica trick computes the average logarithm of the partition function $Z$ from its integer moments $\E Z^n$. Janssen, Mirbabayi and Zograf asked whether, in the low-temperature Airy limit of Jackiw--Teitelboim (JT) gravity, these integer moments determine the probability law of $Z$. We prove that they do not, and we identify which additional data remove the ambiguity. For every inverse temperature $b$ and every finite order $r$ we construct a one-parameter family of random spectra, each with density between $1/2$ and $3/2$ relative to the Airy ensemble, which agree on every integer moment of $Z(b)$, on every mixed amplitude with boundary lengths in $b\N$, and on all spectral correlation measures of orders $1$ to $r$, but whose quenched free energies differ (by an amount we do not quantify). One amplitude with $r+1$ boundaries, one of them of length outside $b\N$, separates them. Over all probability laws of the single random variable $Z(b)$ with the Airy integer moments, the finite quenched free energies fill exactly a half-line $[F_*(b),\infty)$; Gauss quadrature gives computable lower bounds on $F_*$. Conversely, amplitudes of all orders at independently varying lengths in an interval determine the Airy law, three boundaries suffice among Hermitian determinantal processes, and matching continuum correlations through order $r$ confines the expected logarithm to a window of width at most $\exp[-(\tfrac12-o(1))\,r\log r]$. Since the gravitational path integral supplies amplitudes at all boundary lengths, the ambiguity concerns the replica data at fixed temperature, not the Airy ensemble itself, which has one definite free energy.
+\end{abstract}
+
+\section{Introduction}
+
+This section explains the question, why it matters for gravity, what was known, what is new here, and how the paper is organised.
+
+\paragraph{The question.}
+A Hamiltonian with energy levels $E_i$ has thermal partition function $Z(b)=\sum_i e^{-bE_i}$ at inverse temperature $b$. If the Hamiltonian is drawn at random, $Z(b)$ is a random variable. Its average $\E Z(b)$ gives the \emph{annealed} free energy $-b^{-1}\log\E Z(b)$. The physically natural \emph{quenched} free energy is
+\[
+F_{\rm q}(b)=-b^{-1}\,\E\log Z(b),
+\]
+which takes the logarithm in each realisation before averaging. The replica trick computes $\E\log Z$ by evaluating the integer moments $\E Z(b)^n$, continuing in $n$ and differentiating at $n=0$. For a fully specified law the continuation may be justified by that law itself; but if only the integer moments are known, they single out an answer only if they determine the law of $Z(b)$. This is the classical \emph{Stieltjes moment problem}: can two different probability laws on $[0,\infty)$ have the same moments of every order? If they can, the moment sequence is called \emph{indeterminate}.
+
+\paragraph{Why it matters.}
+In two-dimensional Jackiw--Teitelboim (JT) gravity, a spacetime with $n$ boundaries of lengths $t_1,\ldots,t_n$ computes an ensemble average
+\begin{equation}
+M_n(t_1,\ldots,t_n)=\E\prod_{j=1}^{n}Z(t_j)
+\label{eq:M}
+\end{equation}
+in a dual random-matrix model \cite{sss}. Equal lengths give the replica amplitudes $\E Z(b)^n$. Janssen, Mirbabayi and Zograf \cite{jmz} connected the ensemble interpretation of gravity to the moment problem. They showed that the genus expansion alone cannot settle uniqueness. They then turned to the Airy limit, the low-temperature edge regime in which all amplitudes are known exactly, and observed that the moments there grow like $e^{cn^3}$, too fast for the standard sufficient condition for uniqueness (Carleman's condition). Whether the Airy law of $Z(b)$ is determined by its moments was left open \cite[Sec.~3.2, Eq.~(3.5)]{jmz}. A recent study of positivity constraints on wormhole amplitudes makes the same observation about the Carleman condition in the Airy regime \cite{dilly}. Antonini, Iliesiu, Rath and Tran point out that the replica limit needed for the quenched entropy in JT gravity is poorly understood, and introduce a semi-quenched entropy that needs a simpler replica trick \cite{black}.
+
+\paragraph{What was known.}
+Borodin and Gorin remarked that the exponential-moment problems of the KPZ equation and of the Airy point process are indeterminate \cite[p.~2]{bg}; their Airy moments are those of an exponentially marked sum (Section~\ref{sec:scope}), and no proof is given there. Gorin and Nicoletti \cite[App.~A]{gn} characterise the Airy point process by its mixed Laplace transforms at independently varying positive parameters, which are exactly the amplitudes \eqref{eq:M} at all lengths. The signed weights we use on a geometric progression are Euler's $q$-product coefficients, which Ostrovska and Turan used to build Stieltjes classes for discrete laws \cite[Thm.~2.1]{ot}; the positivity identity we need is due to Bertoin, Biane and Yor \cite[Thm.~1.1]{bby}. The extremal theory of indeterminate Stieltjes problems \cite{berg,jjs,vd} and the reconstruction of determinantal kernels from principal minors \cite{urschel} are also classical inputs. Realising finitely many prescribed correlation functions by a point process is studied by Kuna, Lebowitz and Speer \cite{kls}.
+
+\paragraph{What is new.}
+The scalar statement, that the integer moments of $Z(b)$ do not determine its law, is the part closest to known techniques: Borodin and Gorin already described the corresponding problems as indeterminate, and density-based criteria of Krein type are the classical route to such statements. Our contribution is structural and quantitative.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{A structured family of witnesses} (Theorem~\ref{th:main}). For each $b$ and each finite $r$ there are spectral laws, mutually absolutely continuous with the Airy law, that agree on every mixed amplitude with lengths in $b\N$ and on every spectral correlation measure of order at most $r$, yet have Laplace transforms of $Z(b)$ ordered with a strict sign, hence different quenched free energies. A single amplitude with $r+1$ boundaries detects them.
+\item \emph{The exact scalar range} (Corollary~\ref{cor:range}). Over laws of $Z(b)$ alone, the finite quenched free energies compatible with all integer moments fill a half-line, with an explicit extremal law and monotone computable lower bounds.
+\item \emph{Converses and a rate} (Propositions~\ref{prop:cont}--\ref{prop:two}). Continuum amplitudes of all orders determine the law; three boundaries suffice for Hermitian determinantal processes; matching correlations through order $r$ leaves a window in $\E\log Z(b)$ of width $\exp[-(\frac12-o(1))r\log r]$, uniformly over all competing spectral laws; and two-point correlations alone already give an explicit upper bound $F_{\rm q}<6.98$.
+\end{enumerate}
+
+\paragraph{What the results do not say.}
+The gravitational path integral supplies the amplitudes \eqref{eq:M} at \emph{all} boundary lengths, and by Proposition~\ref{prop:cont} these determine the Airy law. A specified Airy matrix ensemble has one definite quenched free energy; numerically, $F_{\rm q}(1)\approx1.544$ in the units of \eqref{eq:airy} (Section~\ref{sec:ident}). The non-uniqueness proved here concerns the information carried by equal-length or lattice replica data at a fixed temperature. It shows that continuing integer replicas to $n\to0$ needs extra input: continuum lengths, or structural assumptions such as a determinantal form. The alternative laws are not derived from any gravitational action, and nothing here bears on non-perturbative completions of full JT gravity.
+
+\paragraph{Roadmap.}
+Section~\ref{sec:setting} fixes notation, states the main theorem and collects integrability facts. Section~\ref{sec:gibbs} finds a region of configuration space where the Airy law has a usable density lower bound. Section~\ref{sec:euler} builds a signed measure that cancels every integer moment while keeping a definite sign on Laplace transforms. Section~\ref{sec:change} combines the two and proves the main theorem. Section~\ref{sec:scalar} finds the full range of free energies allowed by the scalar moments. Section~\ref{sec:ident} proves the converse statements and the rate. Section~\ref{sec:scope} discusses consequences, an application to the KPZ equation, and open problems.
+
+\section{Setting, notation and the main theorem}\label{sec:setting}
+
+This section defines the Airy ensemble and the data being compared, states the main theorem, and records the integrability facts used throughout.
+
+\paragraph{The Airy ensemble.}
+We work in the Airy limit of the JT matrix integral \cite{sss}. Let $a_1>a_2>\cdots$ be the points of the Airy point process (Dyson index $2$), the determinantal point process on $\R$ whose $j$-point correlation densities are $\rho_j(x_1,\ldots,x_j)=\det[K(x_i,x_l)]_{i,l\le j}$ with the Airy kernel
+\begin{equation}
+K(x,y)=\int_0^\infty \Ai(x+v)\Ai(y+v)\dd v,
+\qquad Z(t)=\sum_{i\ge1} e^{t a_i},\qquad t>0 .
+\label{eq:airy}
+\end{equation}
+The energies in edge units are $E_i=-a_i$, so $Z(t)$ is the partition function at inverse temperature $t$. This normalisation corresponds to $x=2^{1/3}b$ for the scaled inverse temperature $x$ of \cite[Eq.~(3.5)]{jmz}. We write $P$ for the law of the Airy point process, viewed as a random spectrum.
+
+\paragraph{The comparison class.}
+A \emph{spectral law} is a probability law on simple, locally finite point configurations on $\R$ that are bounded above and have $Z(t)<\infty$ for every $t>0$. All alternatives below use one spectrum for every temperature, so the data at different temperatures are consistent.
+
+\paragraph{Correlation data.}
+For a spectral law $Q$, the \emph{$j$th factorial moment measure} is the measure on $\R^j$ that integrates a test function $f\ge0$ to
+\[
+\E_Q\sum_{i_1,\ldots,i_j\ {\rm distinct}} f(a_{i_1},\ldots,a_{i_j}).
+\]
+For the Airy law it has density $\rho_j$. Equality of these measures through order $r$ fixes the average of every statistic that sums over at most $r$ distinct levels. Expanding a product of traces according to which level indices coincide shows that $M_n$ at arbitrary lengths is determined by the factorial moment measures of orders at most $n$.
+
+\paragraph{Notation.}
+Throughout, $b>0$ is the fixed inverse temperature, $r\ge0$ the correlation order, and $k=r+1$ the number of altered levels. The constants of the construction are chosen in Sections~\ref{sec:gibbs}--\ref{sec:change}; the order of choices is listed at the start of Section~\ref{sec:change}. The Airy line ensemble is written $\mathcal A_i(t)$; we reserve $A$ for a height threshold.
+
+\begin{theorem}\label{th:main}
+Fix $b>0$ and $r\in\{0,1,2,\ldots\}$. There is a family of spectral laws $P_\theta$, $-1\le\theta\le1$, affine in $\theta$, with $P_0=P$ and $\tfrac12\le \dd P_\theta/\dd P\le\tfrac32$, having the following properties.
+\begin{enumerate}[label=\textnormal{(\roman*)}]
+\item \emph{Lattice amplitudes agree.} For every $n\ge1$ and positive integers $m_1,\ldots,m_n$, $M_n(m_1b,\ldots,m_nb)$ is independent of $\theta$. In particular every integer moment $\E_\theta Z(b)^n$ is independent of $\theta$.
+\item \emph{Low-order correlations agree.} The factorial moment measures of orders $1$ through $r$ are independent of $\theta$. Hence $M_n$ agrees at every tuple of positive lengths when $n\le r$. The joint law left after deleting any one of the top $r+1$ levels is also independent of $\theta$.
+\item \emph{The Laplace transforms are strictly ordered.} For $\theta_2>\theta_1$ and every $u>0$,
+\[
+(-1)^r\left(\E_{\theta_2}e^{-uZ(b)}-\E_{\theta_1}e^{-uZ(b)}\right)>0 .
+\]
+Consequently the quenched free energies are strictly different, with $F_{{\rm q},\theta_2}(b)-F_{{\rm q},\theta_1}(b)$ of sign $(-1)^r$, and $\E_\theta Z(b)^s$ takes distinct values for distinct $\theta$ at every real $s\notin\{0,1,2,\ldots\}$.
+\item \emph{One off-lattice amplitude detects the family.} For each positive non-integer $s$, the amplitude $\E_\theta[Z(sb)Z(b)^r]$ with $r+1$ boundaries varies strictly with $\theta$. Together with (ii), this shows that continuum amplitudes first distinguish this family at order $r+1$.
+\end{enumerate}
+\end{theorem}
+
+The following table places Theorem~\ref{th:main} among the paper's other results. Each row lists the data supplied, the class of competing laws, and the conclusion.
+
+\begin{center}
+{\small
+\begin{tabular}{@{}p{.34\linewidth}p{.22\linewidth}p{.34\linewidth}@{}}
+\toprule
+\textbf{Data supplied} & \textbf{Competing laws} & \textbf{What follows}\\
+\midrule
+Every integer moment of $Z(b)$ at one $b$ & Laws of $Z(b)$ alone & Finite free energies fill a half-line (Cor.~\ref{cor:range}).\\[3pt]
+Every lattice amplitude, plus correlations through order $r$ & Spectral laws & Different free energies for every finite $r$ (Thm.~\ref{th:main}).\\[3pt]
+Correlations through order $r$ & Spectral laws & Window in $\E\log Z$ of width $e^{-(1/2-o(1))r\log r}$ (Prop.~\ref{prop:width}).\\[3pt]
+Correlations of orders one to three & Hermitian determinantal laws & The Airy law is determined (Prop.~\ref{prop:three}).\\[3pt]
+Continuum amplitudes at all orders & Spectral laws & The Airy law is determined (Prop.~\ref{prop:cont}).\\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+For instance, with $r=2$ the two laws $P_{-1}$ and $P_1$ agree on the mean density of levels, on every pair correlation, and on every lattice amplitude, however many boundaries it has. The amplitude $\E[Z(b/2)Z(b)^2]$ distinguishes them, while replacing $b/2$ by $2b$ restores equality.
+
+\begin{lemma}[Integrability]\label{lem:int}
+The following hold under $P$. Under a spectral law $Q$ with $\dd Q/\dd P\le 3/2$, statements (c) and (d) hold as well, and the bound in (b) holds with an extra factor $3/2$.
+\begin{enumerate}[label=\textnormal{(\alph*)}]
+\item $\int e^{tx}K(x,x)\dd x=I(t):=e^{t^3/12}/(2\sqrt\pi\,t^{3/2})$ for $t>0$;
+\item $M_n(t_1,\ldots,t_n)\le \sum_{\pi}\prod_{C\in\pi} I(\sum_{j\in C}t_j)<\infty$, the sum running over set partitions $\pi$ of $\{1,\ldots,n\}$;
+\item almost surely $Z(t)<\infty$ for all $t>0$ simultaneously;
+\item $\E Z(b)^\sigma<\infty$ for every real $\sigma$, so $s\mapsto\E Z(b)^s$ is entire, $\E|\log Z(b)|<\infty$, and $\frac{\dd}{\dd s}\E Z(b)^s|_{s=0}=\E\log Z(b)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) The Airy Laplace integral $\int e^{tx}\Ai(x+v)^2\dd x=e^{t^3/12-tv}/(2\sqrt{\pi t})$ (see \cite[proof of Prop.~A.11]{gn}) and integration over $v\ge0$, which supplies the factor $1/t$, give the formula. With $x=2^{1/3}b$ it reproduces the Airy amplitudes of \cite[Eq.~(3.5)]{jmz}.
+(b) Split the product of traces according to which level indices coincide. The expectation for a partition $\pi$ is the integral of $\rho_{|\pi|}$ against exponentials, and Hadamard's inequality for the positive semidefinite matrix $[K(x_i,x_l)]$ gives $\rho_j\le\prod_i K(x_i,x_i)$.
+(c) Finiteness at rational $t$ follows from (b); for $t_-<t<t_+$ use $e^{ta}\le e^{t_-a}+e^{t_+a}$.
+(d) Positive moments follow from (b). Since $Z(b)\ge e^{ba_1}$, for $p>0$ we have $\E Z(b)^{-p}\le\E e^{-pba_1}$, which is finite because $\log P(a_1<-x)\sim-x^3/12$ \cite[Thm.~1]{dik}. Every expectation of a nonnegative function under $Q$ is at most $3/2$ times its expectation under $P$, which transfers (b)--(d) to $Q$; the remaining statements are standard consequences of finiteness of all real moments.
+\end{proof}
+
+\section{A region in which probabilities can be changed}\label{sec:gibbs}
+
+This section proves that, conditionally on everything except the top $k$ levels near time zero, the Airy law has a density bounded below on an unbounded region. Adding a signed measure supported there will keep probabilities nonnegative. A global density estimate is not needed.
+
+We use the Airy line ensemble $(\mathcal A_i(t))_{i\ge1,\,t\in\R}$, whose time-zero values $(\mathcal A_i(0))_i$ have the law of the Airy point process $(a_i)_i$. Corwin and Hammond \cite[Thm.~3.1]{ch} prove that $\mathcal L_i(t)=2^{-1/2}(\mathcal A_i(t)-t^2)$ has the Brownian Gibbs property. In the coordinates $Y_i(t)=\mathcal A_i(t)-t^2$ this reads as follows. Fix $T>0$ and let the \emph{exterior} $\sigma$-algebra $\Fext$ be generated by the lines $Y_i$ for $i>k$ on all of $\R$ and by $Y_1,\ldots,Y_k$ outside $(-T,T)$. Conditionally on $\Fext$, the curves $Y_1,\ldots,Y_k$ on $[-T,T]$ are independent Brownian bridges with diffusion coefficient $2$ between their given endpoints, conditioned to stay strictly ordered and above $Y_{k+1}$. Note that $Y_i(0)=a_i$, and that the time-zero values $a_{k+1},a_{k+2},\ldots$ of the lower lines are $\Fext$-measurable.
+
+\begin{lemma}\label{lem:minor}
+Let $k=r+1$. There exist $T>0$, an event $G\in\Fext$ with $P(G)>0$, disjoint compact intervals $J_2,\ldots,J_k$ of positive length in decreasing order, and constants $A,c,C>0$ such that, for $P$-almost every exterior in $G$, the conditional law $p_\omega$ of $(a_1,\ldots,a_k)$ has a density $f_\omega$ satisfying
+\begin{equation}
+f_\omega(a_1,\ldots,a_k)\ \ge\ c\,e^{-Ca_1^2}\qquad\text{for } a_1\ge A,\ a_j\in J_j\ (2\le j\le k).
+\label{eq:minor}
+\end{equation}
+\end{lemma}
+\begin{proof}
+\emph{Choice of bands.} Cover the set of strictly ordered $(k+1)$-tuples by countably many products of bounded open intervals with rational endpoints and pairwise separated closures. One such product $U_1\times\cdots\times U_{k+1}$ has positive probability of containing $(a_1,\ldots,a_{k+1})$. Enlarge each $U_i$ slightly to an open interval $U_i'$ (a \emph{band}) whose closures remain separated, with a common gap $\gamma>0$ between consecutive bands. By continuity of the lines, there is a deterministic $T>0$ such that with positive probability all $k+1$ lines stay in their bands on $[-T,T]$. Let $G$ be the event that the $2k$ endpoints $Y_i(\pm T)$, $i\le k$, lie in their bands $U_i'$ and that $Y_{k+1}$ stays in $U_{k+1}'$ on $[-T,T]$. Then $G\in\Fext$ and $P(G)>0$.
+
+\emph{Conditional density.} Fix an exterior $\omega\in G$ with endpoints $\alpha_i=Y_i(-T)$, $\beta_i=Y_i(T)$. A Brownian bridge of diffusion coefficient $2$ on $[-T,T]$ has value at time $0$ distributed as $N((\alpha_i+\beta_i)/2,\,T)$, and given that value its two halves are independent bridges. Write $\varphi_T$ for the centred Gaussian density of variance $T$ and $\psi_\omega(y)$ for the conditional probability, given midpoints $y=(y_1,\ldots,y_k)$, that the $2k$ half-bridges stay ordered and above $Y_{k+1}$. Then
+\[
+f_\omega(y)=\frac{1}{Z_\omega}\prod_{i=1}^k\varphi_T\!\Big(y_i-\frac{\alpha_i+\beta_i}2\Big)\,\psi_\omega(y),
+\qquad Z_\omega=\int\prod_{i}\varphi_T(\cdots)\,\psi_\omega\le1 .
+\]
+\emph{Lower bound.} Choose compact intervals $J_j\subset U_j$ ($2\le j\le k$) of positive length and $A$ above $\sup U_1'$. For $y_1\ge A$ and $y_j\in J_j$, the piecewise-linear interpolants through $(-T,\alpha_i)$, $(0,y_i)$, $(T,\beta_i)$ stay ordered with gap at least $\gamma'>0$ and above the band $U_{k+1}'$, uniformly in $\omega\in G$; raising $y_1$ only increases the gap between the top interpolant and the others. The half-bridges equal these interpolants plus independent centred Brownian bridges whose law does not depend on the endpoints. If every such fluctuation stays below $\gamma'/3$ in uniform norm, ordering and the barrier are respected. This event has a probability $p_0>0$ not depending on $\omega$ or on $y$, so $\psi_\omega(y)\ge p_0$. The Gaussian factors are at least $c_1e^{-C y_1^2}$ for bounded means, uniformly. With $Z_\omega\le1$ this gives \eqref{eq:minor} with $c=c_1p_0$. When $k=1$ there are no lower intervals and the same argument applies.
+\end{proof}
+
+\section{A signed measure with zero integer moments}\label{sec:euler}
+
+This section builds, on a geometric progression of heights, a signed measure whose integral against every power $e^{nba}$, $n=0,1,2,\ldots$, vanishes, and proves that its Laplace transform keeps a strict sign. These are classical identities \cite{ot,bby}; we include short proofs because the signs are used below.
+
+A finite example shows the mechanism. Signed weights $1,-3/2,1/2$ at the points $1,2,4$ have total mass zero and first moment zero, but their integral against $\log x$ is $-\tfrac12\log2$. Adding a further point lets the second moment vanish too. An infinite product performs all the cancellations at once.
+
+Take $d>0$, put $q=e^{-bd}$, $D_0=1$, $D_k=\prod_{j=1}^k(1-q^j)$ and $D_\infty=\prod_{j\ge1}(1-q^j)>0$, and let
+\begin{equation}
+P_q(z)=\prod_{j=0}^\infty(1-zq^j)=\sum_{k\ge0}c_k z^k,
+\qquad c_k=\frac{(-1)^k q^{k(k-1)/2}}{D_k}.
+\label{eq:euler}
+\end{equation}
+The product is entire, and comparing coefficients in $P_q(z)=(1-z)P_q(qz)$ proves the formula for $c_k$ (Euler's identity, as used in \cite[Thm.~2.1]{ot}). The zeros of $P_q$ are exactly $q^{-m}$, $m=0,1,2,\ldots$. Choose a smooth probability density $h$ supported inside $(0,d/3)$ and, with $A$ from Lemma~\ref{lem:minor}, define
+\begin{equation}
+g(a)=\sum_{k\ge0}c_k\,h(a-A-kd),
+\qquad
+\int e^{ta}g(a)\dd a=e^{tA}\Big(\int e^{tv}h(v)\dd v\Big)P_q(e^{td}).
+\label{eq:bump}
+\end{equation}
+All integrals converge absolutely for real $t$. Since $e^{td}=q^{-m}$ exactly when $t=mb$, the transform vanishes for $t\in\{0,b,2b,\ldots\}$ and at no other $t\ge0$. On the $k$th bump $|g|\le \|h\|_\infty D_\infty^{-1}q^{k(k-1)/2}=\|h\|_\infty D_\infty^{-1}e^{-bdk(k-1)/2}$. If $Cd^2<bd/2$, that is $d<b/(2C)$, this gives
+\begin{equation}
+|g(a)|\le C_g\,e^{-Ca^2}\qquad(a\in\R)
+\label{eq:gbound}
+\end{equation}
+for a finite constant $C_g$, because $a\le A+(k+1)d$ on the $k$th bump and the quadratic coefficient $bd/2$ beats $Cd^2$.
+
+\begin{lemma}\label{lem:source}
+For every $x,u>0$, $L_x(u):=\sum_{k\ge0}c_ke^{-uxq^{-k}}>0$.
+\end{lemma}
+\begin{proof}
+Let $c_{k,N}$ be the coefficients of $\prod_{j=0}^{N-1}(1-zq^j)$. For $v\ge0$,
+\begin{equation}
+\sum_{k=0}^N\frac{c_{k,N}}{v+xq^{-k}}=
+\frac{D_N}{x\prod_{k=0}^N(1+v q^k/x)}.\label{eq:partial}
+\end{equation}
+Indeed, over the common denominator the numerator has degree at most $N$ in $v$; the vanishing of $\sum_k c_{k,N}q^{-km}$ for $m<N$ cancels the first $N$ terms in the expansion at $v=\infty$, so the numerator is constant, and evaluation at $v=0$ fixes it. Since $|c_{k,N}|\le|c_k|$ (compare the elementary symmetric functions) and $c_{k,N}\to c_k$, dominated convergence gives the identity with $N=\infty$. Its left side is the Laplace transform of $L_x$ at $v$. Its right side is $D_\infty/x$ times the Laplace transform of the law of $S=x^{-1}\sum_{k\ge0}q^kE_k$, with independent mean-one exponentials $E_k$; this is the identity of \cite[Thm.~1.1]{bby}.
+
+The series $S$ is finite almost surely. Removing its first term leaves $S'$ with $P(S'<u)>0$ for every $u>0$ (make finitely many exponentials small and bound the rest by Markov's inequality), and $S'$ has no atoms. Convolution with $E_0/x$ gives $S$ the continuous density $\E[xe^{-x(u-S')}\mathbf 1_{S'<u}]$, strictly positive at every $u>0$. Laplace uniqueness and continuity identify $L_x$ with $D_\infty/x$ times this density.
+\end{proof}
+
+\section{Embedding the perturbation and proving the main theorem}\label{sec:change}
+
+This section inserts the signed measure of Section~\ref{sec:euler} into the conditional law of Section~\ref{sec:gibbs}, checks positivity, and proves Theorem~\ref{th:main}.
+
+\paragraph{Order of choices.} First $k=r+1$, then $T,G,J_j,A,c,C$ from Lemma~\ref{lem:minor}; then $d<b/(2C)$ and $h,g$ as in Section~\ref{sec:euler}; then densities $h_j$ and shifts $\delta_j$ below; then $K_0$ from Lemma~\ref{lem:dom}; finally $\epsilon\le(2K_0)^{-1}$.
+
+\paragraph{Coordinates.}
+Use the top height $a=a_1$ and the Boltzmann weights $y_j=e^{ba_{j+1}}$, $1\le j\le r$, of the next $r$ levels. Write $B_t=\sum_{i>r+1}e^{ta_i}$ for the $\Fext$-measurable contribution of the remaining levels. Each $y_j$ ranges over the compact interval $e^{bJ_{j+1}}\subset(0,\infty)$; choose a smooth probability density $h_j$ supported in its interior and $\delta_j>0$ so small that the translate $h_j(\cdot-\delta_j)$ is also supported there. Define
+\[
+v_j(y)=h_j(y-\delta_j)-h_j(y),\qquad
+\nu(\dd a,\dd y_1,\ldots,\dd y_r)=g(a)\dd a\,\prod_{j=1}^r v_j(y_j)\dd y_j ,
+\]
+with empty products equal to one. Each factor of $\nu$ has total mass zero.
+
+\begin{lemma}\label{lem:dom}
+$\nu$ is supported in the region of \eqref{eq:minor}, and there is $K_0<\infty$ with $|\nu|\le K_0\,p_\omega$ for $P$-almost every $\omega\in G$, where $|\nu|$ is the total variation measure.
+\end{lemma}
+\begin{proof}
+The support of $g$ lies in $[A,\infty)$ and that of $v_j$ in $e^{bJ_{j+1}}$, so in the coordinates $(a_1,\ldots,a_k)$ the support of $\nu$ lies in $\{a_1\ge A,\ a_j\in J_j\}$, where Lemma~\ref{lem:minor} applies; in particular the configurations remain ordered and above $a_{k+1}$. The map $a_{j+1}\mapsto y_j=e^{ba_{j+1}}$ has Jacobian $by_j$, bounded above and below on $e^{bJ_{j+1}}$. Hence the density of $|\nu|$ in the coordinates $(a_1,\ldots,a_k)$ is at most
+\[
+C_g e^{-Ca_1^2}\prod_{j=1}^r\big(2\|h_j\|_\infty\, b\sup e^{bJ_{j+1}}\big)
+\ \le\ K_0\,c\,e^{-Ca_1^2}\ \le\ K_0 f_\omega ,
+\]
+by \eqref{eq:gbound} and \eqref{eq:minor}, with $K_0=c^{-1}C_g\prod_j 2b\|h_j\|_\infty\sup e^{bJ_{j+1}}$.
+\end{proof}
+
+\paragraph{The perturbed laws.} Define conditional laws
+\begin{equation}
+p_{\omega,\theta}=p_\omega+\epsilon\theta\,\mathbf 1_G(\omega)\,\nu,
+\qquad 0<\epsilon\le (2K_0)^{-1},\quad -1\le\theta\le1 .
+\label{eq:tilt}
+\end{equation}
+By Lemma~\ref{lem:dom}, $p_{\omega,\theta}$ has density $1+\epsilon\theta\,\mathbf 1_G\,\dd\nu/\dd p_\omega\in[\frac12,\frac32]$ with respect to $p_\omega$, and total mass one. Integrating against the exterior law of $P$ and projecting to the time-zero spectrum defines $P_\theta$. Its density relative to $P$ lies in $[\frac12,\frac32]$, so $P_\theta$ is a spectral law, affine in $\theta$, and Lemma~\ref{lem:int} applies to it.
+
+\begin{proof}[Proof of Theorem~\ref{th:main}(i), (ii)]
+Conditionally on the exterior, $Z(mb)=B_{mb}+e^{mba}+\sum_j y_j^m$ for $m\in\N$, so any product $\prod_l Z(m_lb)$ is a polynomial in $e^{ba}$ with coefficients depending on $(B,y)$. By \eqref{eq:bump} the integral of $g$ against $e^{nba}$ vanishes for every $n\ge0$. Integrating first in $a$ therefore kills the contribution of $\nu$, which proves (i); integrability is Lemma~\ref{lem:int}.
+
+Deleting any one of the $r+1$ altered coordinates integrates out a zero-mass factor of $\nu$, so the joint law of everything else is unchanged, even conditionally on the exterior. A summand of a factorial statistic of order at most $r$ involves at most $r$ levels, hence omits at least one altered coordinate. For nonnegative test functions the expectations under $P_{\theta}$ are sums of equal nonnegative terms, so they agree; integrable signed tests follow by splitting into positive and negative parts. This proves (ii), and the statement about $M_n$ follows by grouping repeated indices as in Section~\ref{sec:setting}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}(iv)]
+Expand $Z(sb)Z(b)^r$ conditionally on the exterior and integrate against $\nu$. A monomial survives only if every altered coordinate receives at least one factor, since each factor of $\nu$ has mass zero. The $r$ lower coordinates need $r$ distinct factors. If $Z(sb)$ is assigned to a lower coordinate, then the top coordinate receives only factors $Z(b)$, hence only integer powers $e^{nba}$, which $g$ annihilates. So $Z(sb)$ must supply the top coordinate, and the $r$ factors $Z(b)$ must go one to each lower coordinate: there are $r!$ such assignments. With $\Delta\E=\E_{\theta_2}-\E_{\theta_1}$, $\int y\,v_j(y)\dd y=\delta_j$ and $D=\epsilon(\theta_2-\theta_1)P(G)>0$,
+\begin{equation}
+\Delta\E[Z(sb)Z(b)^r]=
+D\, r!\,\Big(\prod_{j=1}^r\delta_j\Big)e^{sbA}
+\Big(\int e^{sbv}h(v)\dd v\Big)P_q(e^{sbd}),\label{eq:detect}
+\end{equation}
+which is nonzero exactly when $s\notin\N$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}(iii)]
+Conditionally on the exterior, $e^{-uZ(b)}=e^{-uB_b}e^{-ue^{ba}}\prod_je^{-uy_j}$, and its integral against $\nu$ factors as
+\begin{equation}
+e^{-uB_b}
+\left[\int h(v)\,L_{\exp(b(A+v))}(u)\dd v\right]
+\prod_{j=1}^r
+\left[(e^{-u\delta_j}-1)\int e^{-uy}h_j(y)\dd y\right],
+\label{eq:lap}
+\end{equation}
+using $e^{b(A+v+kd)}=e^{b(A+v)}q^{-k}$. The first two factors are strictly positive by Lemma~\ref{lem:source}, and each of the $r$ factors in the product is strictly negative. Integrating over $G$, which has positive probability, gives the sign $(-1)^r$ for every $u>0$.
+
+For $z>0$, Frullani's identity $\log z=\int_0^\infty(e^{-u}-e^{-uz})u^{-1}\dd u$ holds with an integrand of one sign whose absolute integral is $|\log z|$. Since $\E|\log Z(b)|<\infty$ (Lemma~\ref{lem:int}), Fubini's theorem gives
+\begin{equation}
+\Delta\E\log Z(b)=-\int_0^\infty \Delta\E e^{-uZ(b)}\,\frac{\dd u}{u},\label{eq:log}
+\end{equation}
+which is nonzero with sign $(-1)^{r+1}$. As $F_{\rm q}=-b^{-1}\E\log Z$, the free-energy difference has sign $(-1)^r$.
+
+For real $s<0$, $z^s=\Gamma(-s)^{-1}\int_0^\infty e^{-uz}u^{-s-1}\dd u$. For non-integer $s>0$, set $j=\lfloor s\rfloor$ and replace $e^{-uz}$ by $e^{-uz}-\sum_{i\le j}(-uz)^i/i!$; scaling and integration by parts give the same formula with that remainder, which has a fixed sign for $uz>0$ and absolute integral $|\Gamma(-s)|z^s$. The subtracted moments agree by (i), and $\Delta\E e^{-uZ(b)}=O(u^{j+1})$ as $u\to0$, so the integral converges. In both cases
+\[
+\Delta\E Z(b)^s=\Gamma(-s)^{-1}\int_0^\infty\Delta\E e^{-uZ(b)}\,u^{-s-1}\dd u\ne0 ,
+\]
+because the integrand has a strict sign. This completes the proof of Theorem~\ref{th:main}.
+\end{proof}
+
+\begin{remark}[Size of the effect]\label{rem:size}
+The difference $\Delta F_{\rm q}$ for the constructed family is nonzero, but it involves $\epsilon$, $P(G)$ and the constants of Lemma~\ref{lem:minor}, none of which is explicit, and it may be very small. Proposition~\ref{prop:width} shows that it must be smaller than $\exp[-(\frac12-o(1))r\log r]$ for large $r$. Theorem~\ref{th:main} is a statement about information, not a prediction of a measurable free-energy shift.
+\end{remark}
+
+\begin{remark}[Replica continuation]\label{rem:carlson}
+For $\theta_1\ne\theta_2$ the entire function $s\mapsto\E_{\theta_2}Z(b)^s-\E_{\theta_1}Z(b)^s$ vanishes at $s=0,1,2,\ldots$ but not identically, and its derivative at $s=0$ is the difference of expected logarithms. This is the familiar obstruction to continuing replicas from integer $n$. Carlson's classical theorem states that a function holomorphic and of exponential type in the half-plane $\Re s\ge0$, of type less than $\pi$ along the imaginary axis, and vanishing at $s=0,1,2,\ldots$, vanishes identically; so such growth conditions single out the continuation. Theorem~\ref{th:main} shows that the difference above violates them. This is consistent with the size of the moments themselves: $\E Z(b)^n\ge\E\sum_ie^{nba_i}=I(nb)$, whose logarithm grows like $n^3b^3/12$, so the Airy Mellin transforms are far from exponential type.
+\end{remark}
+
+\section{The full range allowed by equal-length replicas}\label{sec:scalar}
+
+This section asks how far $F_{\rm q}(b)$ can move over all probability laws of the single random variable $Z(b)$ that share the Airy integer moments. Classical extremal theory gives an exact answer once indeterminacy is known, together with lower bounds computable from finitely many moments.
+
+\paragraph{Terminology.} Let $m_n=\E_PZ(b)^n$, $n\ge0$. A \emph{representing law} is a probability law $\mu$ on $[0,\infty)$ with $\int z^n\dd\mu=m_n$ for all $n$. The sequence is \emph{Stieltjes-indeterminate} if there is more than one. In that case the \emph{N-extremal} representing laws are those $\mu$ for which polynomials are dense in $L^2(\mu)$; they are discrete and form a one-parameter family, and for each $c$ between $0$ and the number $\xi_1$ defined next, exactly one N-extremal law supported in $[0,\infty)$ has smallest atom $c$ \cite[Sec.~2.3]{vd}. The \emph{Friedrichs solution} $\mu_F$ is the N-extremal representing law whose support has the largest lower endpoint $\xi_1>0$; it is the spectral measure of the Friedrichs extension of the associated Jacobi operator \cite[Sec.~3]{berg}. The $n$-point \emph{Gauss quadrature} for $(m_j)$ is the unique law with $n$ atoms (the zeros $z_{n,j}$ of the $n$th orthogonal polynomial) and weights $w_{n,j}$ reproducing $m_0,\ldots,m_{2n-1}$.
+
+\begin{corollary}\label{cor:range}
+Set $F_*(b)=-b^{-1}\int\log z\dd\mu_F(z)$. Over representing laws of $(m_n)$, the finite values of $-b^{-1}\int\log z\dd\mu$ fill exactly $[F_*(b),\infty)$. The endpoint is attained only by $\mu_F$, and
+\[
+F_*(b)=\lim_{n\to\infty}-b^{-1}\sum_{j=1}^n w_{n,j}\log z_{n,j},
+\]
+where the bounds on the right increase monotonically in $n$. Every such law of $Z(b)$ is realised by some random spectrum; the interval concerns the scalar data alone.
+\end{corollary}
+\begin{proof}
+\emph{Indeterminacy.} Theorem~\ref{th:main}(i),(iii) with $r=0$ gives two laws of $Z(b)$ with the same moments and different Laplace transforms.
+
+\emph{Maximality of $\mu_F$.} Among representing laws, $\mu_F$ uniquely minimises $\int(z+y)^{-1}\dd\mu(z)$ for every $y>0$ \cite[Thm.~2.2.1]{jjs}. Integrating in $y$ with $\log z=\int_0^\infty[(1+y)^{-1}-(z+y)^{-1}]\dd y$ (an integrand of one sign with absolute integral $|\log z|$) shows that $\mu_F$ uniquely maximises $\int\log z\dd\mu$ among laws with finite log moment: two different laws have different Stieltjes transforms, so the inequality is strict on a set of positive measure in $y$. Its log moment is finite because its support lies in $[\xi_1,\infty)$.
+
+\emph{Every larger value.} For $0<c<\xi_1$ there is an N-extremal representing law with smallest atom at $c$, of mass $\rho(c)=(\sum_{j\ge0}p_j(c)^2)^{-1}$, where $p_j$ are the orthonormal polynomials of $(m_n)$ \cite[Sec.~2.3]{vd}. In the indeterminate case the series converges locally uniformly, so $\rho(c)\to\rho(0)>0$ as $c\downarrow0$ \cite[Sec.~2]{berg}. Since $\log z\le z$, this law has log moment at most $m_1+\rho(c)\log c$ (for $c<1$), which tends to $-\infty$. Mixtures with $\mu_F$ represent the same moments and have affine log moments, so every finite value below $\int\log z\dd\mu_F$ is attained.
+
+\emph{Spectral realisation.} Start with energies $0,1,2,\ldots$, whose partition function is $Z_0(b)$. Draw $z>0$ from a representing law with no atom at $0$ (every law with finite log moment qualifies) and shift all energies by $-b^{-1}\log(z/Z_0(b))$. The resulting random spectrum has trace $z$ at $b$ and a finite heat trace at every positive inverse temperature. This realisation imposes no lattice data beyond the moments of $Z(b)$.
+
+\emph{Gauss bounds.} The Hermite polynomial interpolating $\log$ and its derivative at the $n$ Gauss nodes has degree at most $2n-1$, and it majorises $\log$ on $(0,\infty)$ because the interpolation remainder has the sign of $\log^{(2n)}<0$. Integrating the majorant against any representing law, and using exactness of Gauss quadrature at degree $2n-1$, gives $\int\log z\dd\mu\le\sum_jw_{n,j}\log z_{n,j}$. Applying this to the $(n+1)$-point Gauss law proves monotonicity. The Gauss laws are tight, every subsequential limit represents the full sequence (higher moments are uniformly bounded), and their smallest nodes decrease to $\xi_1$ \cite[Eq.~(8), Thm.~3.4]{berg}. The only representing law supported in $[\xi_1,\infty)$ is $\mu_F$ \cite[Thm.~3.5]{berg}, so the Gauss laws converge to $\mu_F$. All nodes are at least $\xi_1$, so $\log^-$ is bounded, and $\log z\le(\log R/R)z$ for $z\ge R\ge e$ controls the upper tail. Hence the quadratures converge to $\int\log z\dd\mu_F$.
+\end{proof}
+
+\paragraph{Numbers at $b=1$.} The one-point bound is Jensen's inequality, $F_{\rm q}(1)\ge-\log I(1)=1.18217879\ldots$. The two-point Gauss bound is $1.29516940\ldots$, a stronger lower bound valid for every law of $Z(1)$ with the Airy moments. It uses the variance $I(2)\operatorname{erf}(1/\sqrt2)$ and the third cumulant $I(3)[1-12\,T(\sqrt3,1/\sqrt3)]$ of $Z(1)$, where $T$ is Owen's function; both follow from the connected correlators of \cite[Eqs.~(6.9)--(6.12)]{os}. Neither number is an evaluation of $F_*$ or of the Airy ensemble's own free energy.
+
+\section{When the data determine the spectrum}\label{sec:ident}
+
+This section proves the converse statements: which richer data, or which structural assumptions, remove the ambiguity, and how fast it shrinks as more correlations are fixed. All determinantal kernels below use Lebesgue measure as reference.
+
+\begin{proposition}\label{prop:cont}
+Let $I$ be a nonempty open interval of positive inverse temperatures, and let $Q$ be a spectral law. If $M_j^Q=M_j^P$ on $I^j$ for $1\le j\le k$, then the first $k$ factorial moment measures of $Q$ and $P$ agree. If this holds for every $k$, then $Q=P$.
+\end{proposition}
+\begin{proof}
+The moment measure $\mu_j=\E\,\xi^{\otimes j}$ on $\R^j$ has bilateral Laplace transform $M_j$. Tilting it exponentially at a point of $I^j$ gives a finite measure whose moment generating function is known on a neighbourhood of the origin, so the tilted measure and then $\mu_j$ are identified. Restricting $\mu_j$ to distinct coordinates gives the factorial moment measure, because the configurations are simple.
+
+For a compact set $C$ and the number $N_C$ of points in $C$, Hadamard's inequality gives $\E(N_C)_j\le(\int_CK(x,x)\dd x)^j$ for the falling factorials, hence $\E(1+t)^{N_C}\le\exp(t\int_CK(x,x)\dd x)$ for $t\ge0$, for any law with the Airy factorial moments. Counts on finitely many disjoint bounded sets then have equal joint factorial moments and a moment generating function near the origin, so their joint laws agree. Such counts on rational intervals determine the law of a point process. This is the characterisation of the Airy process through its mixed Laplace transforms used by Gorin and Nicoletti \cite[Props.~A.11 and A.13]{gn}; the version on an interval of temperatures follows from Laplace uniqueness as above.
+\end{proof}
+
+\begin{proposition}\label{prop:three}
+Let $Q$ be a simple point process with a measurable Hermitian correlation kernel $L$, in the sense that $\rho^Q_j=\det[L(x_i,x_l)]$ almost everywhere on $\R^j$ for each $j$, with the diagonal values $L(x,x)=\rho_1^Q(x)$. If $M_1,M_2,M_3$ of $Q$ agree with those of $P$ on $I,I^2,I^3$, then $Q=P$. If $L$ is real, symmetric and jointly real-analytic on $\R^2$, agreement of $M_1,M_2$ suffices.
+\end{proposition}
+\begin{proof}
+By Proposition~\ref{prop:cont} the densities of orders one to three agree almost everywhere. Order one gives $L(x,x)=K(x,x)$ for almost every $x$, and order two then gives $|L(x,y)|=|K(x,y)|$ for almost every $(x,y)$. The Airy kernel is real, jointly real-analytic and not identically zero (it is a difference quotient of Airy functions with removable diagonal \cite{bg}), so its zero set in $\R^2$ is a Lebesgue null set. Off this set put $U(x,y)=L(x,y)/K(x,y)$, of modulus one, with $U(y,x)=\overline{U(x,y)}$. Expanding the $3\times3$ Hermitian determinant,
+\[
+\Re[L(x,y)L(y,z)L(z,x)]=K(x,y)K(y,z)K(z,x)
+\]
+for almost every $(x,y,z)$. The two sides have equal modulus, and a complex number whose real part equals its modulus in absolute value is real, so $U(x,y)U(y,z)U(z,x)=1$ almost everywhere. By Fubini choose $z_0$ such that this holds for almost every $(x,y)$ and $K(x,z_0)K(y,z_0)\ne0$ almost everywhere. Then $U(x,y)=v(x)\overline{v(y)}$ with $v(x)=U(x,z_0)$, that is $L=VKV^*$ almost everywhere off the diagonal with $V$ the multiplication by the unimodular function $v$. This conjugation cancels from every determinant, and the diagonal entries agree by order one. Hence all correlation densities agree, and the count argument of Proposition~\ref{prop:cont} gives $Q=P$.
+
+If $L$ is real, symmetric and real-analytic, then $L^2=K^2$ everywhere by continuity. Near a diagonal point both are positive, because $K(x,x)>0$ and the diagonals agree by continuity, so $L=K$ on an open set, and real-analytic continuation gives $L=K$ on $\R^2$.
+\end{proof}
+
+The triangle step is the continuous Airy version of reconstructing a real symmetric kernel from its principal minors and cycle signs \cite[Prop.~1]{urschel}. Proposition~\ref{prop:three} gives sufficient orders for these two classes; whether two boundaries suffice for general Hermitian kernels is open. One consequence matters for interpretation: for $r\ge3$ the alternatives of Theorem~\ref{th:main} cannot be Hermitian determinantal processes, since such a process would coincide with $P$. The structure supplied by a unitary matrix integral is thus itself information that the replica amplitudes lack.
+
+A single realisation is a different matter. If all the numbers $Z(mb)$, $m\in\N$, of one spectrum are known, then $x_1=\max_ie^{ba_i}=\lim_{m\to\infty}Z(mb)^{1/m}$, because $x_1^m\le Z(mb)\le x_1^{m-1}Z(b)$; subtracting $x_1^m$ and repeating recovers every level. Non-uniqueness enters only when these random quantities are specified through ensemble averages.
+
+\subsection*{How much ambiguity survives at high correlation order?}
+
+This subsection bounds, uniformly over all competing spectral laws, how far $\E\log Z(b)$ can move once correlations through order $r$ are fixed.
+
+\begin{proposition}\label{prop:width}
+Fix $b>0$ and let $\mathcal Q_r$ be the set of spectral laws whose first $r$ factorial moment measures equal those of $P$. For $r\ge2$ every $Q\in\mathcal Q_r$ has $\E_Q|\log Z(b)|<\infty$. With $W_r=\sup_{Q\in\mathcal Q_r}|\E_Q\log Z(b)-\E_P\log Z(b)|$,
+\[
+ 0<W_r\quad(r\ge2),\qquad \limsup_{r\to\infty}\frac{\log W_r}{r\log r}\le-\frac12 .
+\]
+The class $\mathcal Q_r$ requires neither equality of lattice amplitudes nor any density bound relative to $P$.
+\end{proposition}
+\begin{proof}
+\emph{A Bonferroni bracket.} Put $v_u(a)=1-e^{-ue^{ba}}\in[0,1]$, $\Lambda(u)=\int v_u(a)K(a,a)\dd a$ and $L_Q(u)=\E_Qe^{-uZ(b)}$. For finitely many numbers in $[0,1]$, the product $\prod_i(1-v_i)$ lies between consecutive partial sums $\sum_{j\le r-1}(-1)^je_j(v)$ and $\sum_{j\le r}(-1)^je_j(v)$ of the elementary symmetric expansion (the Bonferroni inequalities for independent events). Letting bounded windows increase to $\R$, with bounded convergence for the product and monotone convergence for each $e_j$, the bracket holds for $\prod_i(1-v_u(a_i))=e^{-uZ(b)}$. The expected partial sums agree for $P$ and $Q$, and the bracket width has expectation $\E e_r=\frac1{r!}\int\rho_r\prod v_u\le\Lambda(u)^r/r!$ by Hadamard's inequality. Hence $|L_Q(u)-L_P(u)|\le\Lambda(u)^r/r!$.
+
+\emph{Estimates on $\Lambda$ and $L_P$.} For $0<u<1$, $v_u(a)\le ue^{ba}$ gives $\Lambda(u)\le uI(b)$. For $u=e^v$ with $v\ge0$,
+\[
+ \Lambda(e^v)\le C_b(1+v)^{3/2},\qquad
+ L_P(e^v)\le e^{-e^{v/2}}+P(a_1<-v/(2b)).
+\]
+For the first, split the integral at $a=-v/b$ and $a=0$, using $v_u\le\min(1,ue^{ba})$, integrability of $K(a,a)$ on $[0,\infty)$, and the standard asymptotic $K(-x,-x)\sim\sqrt x/\pi$ as $x\to\infty$, which follows from the Airy asymptotics through the identity $K(x,x)=\Ai'(x)^2-x\Ai(x)^2$. The second holds because $e^vZ(b)\ge e^{v/2}$ when $a_1\ge-v/(2b)$. With the left tail \cite[Thm.~1]{dik}, $L_P(e^v)\le2e^{-c_bv^3}$ for large $v$.
+
+\emph{The competitor's far tail.} Let $N_v$ count levels in $[-v/(2b),\infty)$, with common mean $\lambda_v\sim\frac{2}{3\pi}(v/2b)^{3/2}$. Under $P$, $N_v$ is a sum of independent Bernoulli variables \cite[Thm.~7]{hk}, the restricted kernel being trace class. For a fixed integer $k\ge1$ and $\lambda_v\ge1$, its centred moment of order $2k$ is at most $C_k\lambda_v^k$: expanding the even power for a finite sum, every index that occurs must occur at least twice, each such index contributes at most the variance of its Bernoulli variable, hence at most its parameter, and there are at most $k$ distinct indices; Fatou's lemma passes to the infinite sum. The centred moment of order $2k$ is a polynomial in the factorial moments of orders at most $2k$, which agree under $Q$ when $2k\le r$. If $N_v\ge1$ then $e^vZ(b)\ge e^{v/2}$, so Markov's inequality gives, for large $v$,
+\[
+ L_Q(e^v)\le e^{-e^{v/2}}+Q(N_v=0)\le e^{-e^{v/2}}+Q(|N_v-\lambda_v|\ge\lambda_v)\le C'_{b,k}v^{-3k/2},
+\]
+with a constant independent of $Q$. Already $k=1$ (allowed since $r\ge2$) makes $L_Q(e^v)$ integrable in $v$ and forces $Z(b)>0$ almost surely. Since $\E_QZ(b)=I(b)$, Frullani's representation gives $\E_Q|\log Z(b)|<\infty$: on $(0,1)$ use $|e^{-u}-e^{-uZ}|\le u(1+Z)$, and on $(1,\infty)$ integrate the two Laplace transforms separately.
+
+\emph{The rate.} Take $V=D(r\log r)^{1/3}$ with $D$ so large that $L_P(e^V)\le2e^{-r\log r}$. By Stirling's formula,
+\[
+ L_Q(e^V)+L_P(e^V)\le\varepsilon_r:=4e^{-r\log r}+\frac{[C_b(1+V)^{3/2}]^r}{r!},
+ \qquad \log\varepsilon_r\le-\tfrac12 r\log r+O_b(r\log\log r).
+\]
+Split the integral in \eqref{eq:log} into three ranges. On $(0,1)$ the absolute difference integrates to at most $I(b)^r/(r\,r!)$. On $[1,e^V]$ it is at most $\Lambda(e^V)^r/r!\le\varepsilon_r$, since $\Lambda$ increases, which contributes at most $V\varepsilon_r$. For $u=e^v$ with $v\ge V$ both transforms are decreasing, so the difference is at most $\min(\varepsilon_r,C'_{b,k}v^{-3k/2})$; splitting at the crossing point gives a contribution $O_{b,k}(\varepsilon_r^{1-2/(3k)})$. Taking the limsup as $r\to\infty$ with $k$ fixed and then letting $k\to\infty$ gives the rate. Finally $W_r>0$ because the laws of Theorem~\ref{th:main} for this $r$ belong to $\mathcal Q_r$.
+\end{proof}
+
+Increasing the correlation order thus confines the quenched value very tightly, while every finite order still admits distinct answers. The estimate is asymptotic at fixed $b$; the optimal exponent and the exact widths at small $r$ are open.
+
+\paragraph{An explicit bound from two-point correlations.} The next statement gives a finite-order guarantee with explicit constants.
+
+\begin{proposition}\label{prop:two}
+Every $Q\in\mathcal Q_2$ satisfies $F_{{\rm q},Q}(b)<6.98$ for every $b>0$, in the units of \eqref{eq:airy}.
+\end{proposition}
+\begin{proof}
+Let $\lambda(x)=\int_{-x}^\infty K(s,s)\dd s$ and let $N$ count levels in $[-x,\infty)$. Its mean and variance are the same under $Q$ and $P$, and under $P$ the variance is at most $\lambda(x)$ by the Bernoulli representation. Cantelli's one-sided inequality gives $Q(N=0)\le\operatorname{Var}N/(\operatorname{Var}N+\lambda(x)^2)\le1/(1+\lambda(x))$. A top level exists $Q$-almost surely by the tail bound in the proof of Proposition~\ref{prop:width} (case $k=1$). Since $\log Z(b)\ge ba_1$,
+\[
+ F_{{\rm q},Q}(b)\le\E_Q(-a_1)\le\E_Q(-a_1)^+=\int_0^\infty Q(a_1<-x)\dd x\le\int_0^\infty\frac{\dd x}{1+\lambda(x)}.
+\]
+To bound the last integral, put $f(x)=\Ai(-x)$, $E=f'^2+xf^2$, $H=E/\sqrt x$ and $J=3\lambda(x)/(2x^{3/2})$. Using $f''=-xf$ one checks that $E'=f^2$ and that both sides of $3\lambda(x)=2xE+ff'$ have derivative $3E$; they agree as $x\to-\infty$ by decay. Thus
+\[
+ J=H+\frac{ff'}{2x^{3/2}},\qquad J'=-\frac{3ff'}{4x^{5/2}}.
+\]
+For $x\ge1$, the inequality $2\sqrt x|ff'|\le f'^2+xf^2$ gives $|ff'|\le H/2$, so $J\ge3H/4$ and $|(\log J)'|\le1/(2x^{5/2})$. The Airy asymptotics give $J(\infty)=1/\pi$. Integrating from $x$ to $\infty$ and using $e^{-z}\ge1-z$ gives $\lambda(x)\ge c(x^{3/2}-1/3)$ for $x\ge1$, with $c=2/(3\pi)$. Bound the part of the integral on $[0,1]$ by one. On $[1,\infty)$ use $(1-c/3+cx^{3/2})^{-1}$; its integral over $(0,\infty)$ is $4\pi(1-c/3)^{-1/3}c^{-2/3}/(3\sqrt3)$, and its integral over $(0,1)$ is at least $(1+c/15)^{-1}$ by convexity of $t\mapsto1/t$. The total is $6.97982393\ldots<6.98$.
+\end{proof}
+
+\paragraph{Scale.} At $b=1$, combining all integer moments with two-point correlations confines every compatible free energy to $[1.29516,\,6.98]$ (endpoints rounded outwards): the lower end needs the scalar moment data and the upper end the two-point data, so the window applies to laws satisfying both. The proof does not claim that either endpoint is attained. For orientation we also report three numerical evaluations, which are not certified and are not used in any proof. The Airy ensemble's own quenched free energy, computed from Fredholm determinants $\E_Pe^{-uZ(1)}=\det(I-(1-e^{-ue^{x}})K)$ by Nyström discretisation, is $F_{{\rm q},P}(1)\approx1.54439$. Replacing the bound $\operatorname{Var}N\le\lambda$ in Proposition~\ref{prop:two} by the exact Airy count variance, again computed numerically, gives about $2.16$ for the integral of $\operatorname{Var}N/(\operatorname{Var}N+\lambda^2)$ in place of $6.98$ (quadrature on $[0,200]$ plus an estimated remainder below $10^{-3}$). Most of the slack in the explicit bound therefore comes from the variance estimate: the value of $\int_0^\infty\dd x/(1+\lambda(x))$ itself is about $6.80$. Making the sharper value rigorous requires a certified upper bound on the Airy number variance for all $x$, which we leave open.
+
+\section{Consequences and limits}\label{sec:scope}
+
+This section states what the results mean for the replica method in JT gravity, records an application to the KPZ equation, and lists open problems.
+
+\paragraph{For the replica method.} The scalar case answers the fixed-temperature Airy question of \cite{jmz} for the scalar moment sequence: the Airy integer moments of $Z(b)$ do not determine its law, and the compatible quenched free energies form a half-line. The mixed and finite-order statements locate the missing information in spectral correlations. One may specify every mean amplitude on the temperature lattice $b\N$ and, with $r=2$, the full joint law of the two lowest energies (integrating out the third altered level), and the expected logarithm still varies. A positive-source measurement $\E e^{-uZ(b)}$ at any one $u>0$ separates the family we constructed; determining an arbitrary law from that single number would be a much stronger assertion. Okuyama's formula for the logarithm through the full source dependence \cite{okuyama} is consistent with \eqref{eq:log}.
+
+\paragraph{What fixes the answer.} The alternatives are positive spectral laws and can be realised by diagonal self-adjoint Hamiltonians on $\ell^2$ with compact resolvent. A given Airy matrix ensemble, with a specified kernel, has a single value of $F_{\rm q}$. The gravitational amplitudes at all boundary lengths determine the Airy law (Proposition~\ref{prop:cont}), and so does a determinantal structure together with three boundaries (Proposition~\ref{prop:three}). Bourgade and Huang characterise random-matrix edge statistics through a hierarchy of loop equations \cite{bh}; that hierarchy is exactly the kind of structural input that our alternatives need not satisfy. Deriving the alternative laws from gravitational actions, or distinguishing non-perturbative completions of full JT gravity that satisfy the same loop equations, would require further assumptions.
+
+\paragraph{An application to the KPZ equation.} Let $W=\sum_i\eta_ie^{ba_i}$ with independent mean-one exponential marks $\eta_i$. Conditioning on the spectrum, $\E[e^{-uW}\mid\xi]=\prod_i(1+ue^{ba_i})^{-1}$, so Theorem~2.1 of Borodin and Gorin \cite{bg} (which they present as a reformulation of earlier results on the KPZ equation) identifies the law of $W$ under $P$ with that of $e^{T/24}\mathcal Z(T,0)$ for the narrow-wedge stochastic heat equation at $T=2b^3$. Given the spectrum, $\E[W^n\mid\xi]=n!\,h_n$, where $h_n$ is the complete homogeneous symmetric function of the weights $e^{ba_i}$; since $\sum_nh_nz^n=\exp(\sum_{m\ge1}Z(mb)z^m/m)$, each $h_n$ is a polynomial in the lattice traces. Hence the laws $P_\theta$ of Theorem~\ref{th:main} preserve every integer moment of $W$. The mean logarithm of $W$ changes: conditionally on the marks of the top $r+1$ levels and on the exterior, the computation \eqref{eq:lap} goes through with $x$ replaced by its positive marked value and each $\delta_j$ by its positive marked multiple, so the signs persist; integrability follows from $\E W<\infty$ and $W\ge\eta_1e^{ba_1}$. Borodin and Gorin had described this moment problem as indeterminate \cite{bg}; the construction exhibits explicit witnesses. Only the reference law is identified with the stochastic heat equation.
+
+\paragraph{Open problems.} (1) Quantify the free-energy difference achievable at a given $r$, or give any explicit lower bound on $W_r$. (2) Determine the optimal exponent in Proposition~\ref{prop:width}. (3) Decide whether two boundaries suffice among Hermitian determinantal processes, and whether real-analyticity can be dropped for real kernels. (4) Make the numerical two-point bound of about $2.16$ rigorous. (5) Extend the construction to the $\beta=1$ and $\beta=4$ edges relevant to JT supergravity variants; Lemma~\ref{lem:minor} uses the Brownian Gibbs property, which is specific to $\beta=2$.
+
+\paragraph{Reproducibility.} The accompanying code checks, in exact rational arithmetic, the finite form \eqref{eq:partial} of Lemma~\ref{lem:source}, the vanishing of lattice amplitudes for finite versions of the signed measure and the first surviving mixed amplitude \eqref{eq:detect}; evaluates finite-product logarithmic differences with an analytic truncation bound; reconstructs the two-point Gauss bounds and checks them against the input moments; evaluates the constant of Proposition~\ref{prop:two}; and computes the numerical values in the paragraph on scale with declared tolerances. The scripts test signs, indices and constants; the theorems for the infinite Airy process rest on the proofs above.
+
+\paragraph{AI-use statement.} This paper was prepared with substantial assistance from AI systems, which drafted proofs, code and text and ran computational checks. Its review consisted of internal AI-assisted readings and adversarial checks; it has not been externally peer reviewed.
+
+\begin{thebibliography}{99}\small
+\bibitem{jmz} O. Janssen, M. Mirbabayi and P. Zograf. Gravity as an ensemble and the moment problem. \emph{Journal of High Energy Physics} 2021, no.~6 (2021), 184. \url{https://doi.org/10.1007/JHEP06(2021)184}.
+\bibitem{sss} P. Saad, S. H. Shenker and D. Stanford. JT gravity as a matrix integral. Preprint, arXiv:1903.11115 (2019). \url{https://arxiv.org/abs/1903.11115}.
+\bibitem{dilly} G. Di Ubaldo, L. V. Iliesiu, H. W. Lin and C. Yan. When the gravity path integral describes a statistical average. Preprint, arXiv:2609.16113 (2026). \url{https://arxiv.org/abs/2609.16113}.
+\bibitem{bg} A. Borodin and V. Gorin. Moments match between the KPZ equation and the Airy point process. \emph{SIGMA} 12 (2016), 102. \url{https://doi.org/10.3842/SIGMA.2016.102}.
+\bibitem{gn} V. Gorin and M. Nicoletti. Six-vertex model and random matrix distributions. \emph{Bulletin of the American Mathematical Society} 62 (2025), 175--234. \url{https://doi.org/10.1090/bull/1846}. Locators refer to arXiv:2309.12495v3.
+\bibitem{ot} S. Ostrovska and M. Turan. Stieltjes classes for discrete distributions of logarithmic type. \emph{Filomat} 34 (2020), 2533--2540. \url{https://doi.org/10.2298/FIL2008533O}.
+\bibitem{bby} J. Bertoin, P. Biane and M. Yor. Poissonian exponential functionals, $q$-series, $q$-integrals, and the moment problem for log-normal distributions. In \emph{Seminar on Stochastic Analysis, Random Fields and Applications IV}, Birkh\"auser (2004), 45--56. \url{https://doi.org/10.1007/978-3-0348-7943-9_3}.
+\bibitem{berg} C. Berg. Indeterminate Stieltjes moment problems revisited. \emph{Arabian Journal of Mathematics} 15 (2026), 561--571. \url{https://doi.org/10.1007/s40065-025-00554-8}.
+\bibitem{jjs} Z. J. Jab\l o\'nski, I. B. Jung and J. Stochel. A non-hyponormal operator generating Stieltjes moment sequences. \emph{Journal of Functional Analysis} 262 (2012), 3946--3980. \url{https://doi.org/10.1016/j.jfa.2012.02.006}.
+\bibitem{vd} E. A. van Doorn. Shell polynomials and dual birth--death processes. \emph{SIGMA} 12 (2016), 049. \url{https://doi.org/10.3842/SIGMA.2016.049}.
+\bibitem{urschel} J. Urschel, V.-E. Brunel, A. Moitra and P. Rigollet. Learning determinantal point processes with moments and cycles. \emph{Proceedings of Machine Learning Research} 70 (2017), 3511--3520. \url{https://proceedings.mlr.press/v70/urschel17a.html}.
+\bibitem{kls} T. Kuna, J. L. Lebowitz and E. R. Speer. Realizability of point processes. \emph{Journal of Statistical Physics} 129 (2007), 417--439. \url{https://doi.org/10.1007/s10955-007-9393-y}.
+\bibitem{ch} I. Corwin and A. Hammond. Brownian Gibbs property for Airy line ensembles. \emph{Inventiones Mathematicae} 195 (2014), 441--508. \url{https://doi.org/10.1007/s00222-013-0462-3}.
+\bibitem{dik} P. Deift, A. Its and I. Krasovsky. Asymptotics of the Airy-kernel determinant. \emph{Communications in Mathematical Physics} 278 (2008), 643--678. \url{https://doi.org/10.1007/s00220-007-0409-x}.
+\bibitem{os} K. Okuyama and K. Sakai. 't Hooft expansion of multi-boundary correlators in 2D topological gravity. \emph{Progress of Theoretical and Experimental Physics} 2021 (2021), 083B03. \url{https://doi.org/10.1093/ptep/ptab090}.
+\bibitem{hk} J. B. Hough, M. Krishnapur, Y. Peres and B. Vir\'ag. Determinantal processes and independence. \emph{Probability Surveys} 3 (2006), 206--229. \url{https://doi.org/10.1214/154957806000000078}.
+\bibitem{okuyama} K. Okuyama. Quenched free energy from spacetime D-branes. \emph{Journal of High Energy Physics} 2021, no.~3 (2021), 73. \url{https://doi.org/10.1007/JHEP03(2021)073}.
+\bibitem{bh} P. Bourgade and J. Huang. Loop equations characterize random matrix statistics. Preprint, arXiv:2607.07617 (2026). \url{https://arxiv.org/abs/2607.07617}.
+\bibitem{black} S. Antonini, L. V. Iliesiu, P. Rath and P. Tran. Black hole Airy tail. \emph{Physical Review Letters} 135 (2025), 191501. \url{https://doi.org/10.1103/ft96-b212}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,81 @@
+# SPDX-License-Identifier: MIT
+name: Replay
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+jobs:
+  checks:
+    name: Manifest; exact checks under python -O in a fresh copy; negative controls
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check MANIFEST.sha256
+        run: sha256sum -c MANIFEST.sha256
+      - name: Install pinned dependencies
+        run: python3 -m pip install --disable-pip-version-check -r requirements.txt
+      - name: Exact checks in a fresh copy (outputs must match the shipped ones exactly)
+        run: |
+          set -e
+          D="$RUNNER_TEMP/pkg"; mkdir -p "$D/results"; cp -R code "$D/"; cd "$D"
+          python3 -I -c 'import sys, mpmath, numpy, scipy; print("interpreter", sys.version.split()[0], "mpmath", mpmath.__version__, "numpy", numpy.__version__, "scipy", scipy.__version__)'
+          python3 -I -B -O code/verify_spectral_witness.py > results/verify_spectral_witness.txt
+          python3 -I -B -O code/gauss_bounds.py > results/gauss_bounds.txt
+          for f in verify_spectral_witness gauss_bounds; do
+            python3 -I -B -O "$GITHUB_WORKSPACE/tools/compare_outputs.py" exact "$GITHUB_WORKSPACE/results/$f.txt" "results/$f.txt"
+          done
+      - name: Negative controls
+        run: |
+          set -e
+          D="$RUNNER_TEMP/neg"; mkdir -p "$D"; cp -R code "$D/"; cd "$D"
+          # (a) gauss_bounds.py must exit 1 under -O when the proved bound 6.98 is tightened to 6.97 (true value 6.9798...)
+          sed -i "s/two_boundary_upper < mp.mpf('6.98')/two_boundary_upper < mp.mpf('6.97')/" code/gauss_bounds.py
+          ! cmp -s code/gauss_bounds.py "$GITHUB_WORKSPACE/code/gauss_bounds.py"
+          if python3 -I -B -O code/gauss_bounds.py > out.txt; then echo "gauss_bounds.py accepted a false bound"; exit 1; fi
+          grep -q "CHECK FAILED: gauss_bounds.py:47" out.txt
+          # (b) the comparator rejects changed outputs
+          R="$GITHUB_WORKSPACE/results"; C="$GITHUB_WORKSPACE/tools/compare_outputs.py"
+          sed 's/-152685\/524288/-152685\/524289/' "$R/verify_spectral_witness.txt" > w1.txt
+          sed 's/1.29516940413473/1.29516940413474/' "$R/gauss_bounds.txt" > g1.txt
+          sed 's/"F_P_1": 1.5443925603,/"F_P_1": 1.5443925803,/' "$R/airy_scale.json" > s1.json
+          sed 's/"cantelli_0_100": 2.156223,/"cantelli_0_100": 2.156523,/' "$R/airy_scale.json" > s2.json
+          sed 's/ALL CHECKS PASSED/SOME CHECKS FAILED/' "$R/airy_scale.txt" > t1.txt
+          ! cmp -s w1.txt "$R/verify_spectral_witness.txt"; ! cmp -s g1.txt "$R/gauss_bounds.txt"
+          ! cmp -s s1.json "$R/airy_scale.json"; ! cmp -s s2.json "$R/airy_scale.json"; ! cmp -s t1.txt "$R/airy_scale.txt"
+          if python3 -I -B -O "$C" exact "$R/verify_spectral_witness.txt" w1.txt; then exit 1; fi
+          if python3 -I -B -O "$C" exact "$R/gauss_bounds.txt" g1.txt; then exit 1; fi
+          if python3 -I -B -O "$C" scale "$R/airy_scale.json" s1.json "$R/airy_scale.txt" "$R/airy_scale.txt"; then exit 1; fi
+          if python3 -I -B -O "$C" scale "$R/airy_scale.json" s2.json "$R/airy_scale.txt" "$R/airy_scale.txt"; then exit 1; fi
+          if python3 -I -B -O "$C" scale "$R/airy_scale.json" "$R/airy_scale.json" "$R/airy_scale.txt" t1.txt; then exit 1; fi
+          # (c) changes inside the declared tolerances and added interpreter lines are accepted
+          sed 's/"F_P_1": 1.5443925603,/"F_P_1": 1.5443925604,/' "$R/airy_scale.json" > ok.json
+          { echo "interpreter x"; cat "$R/gauss_bounds.txt"; } > ok.txt
+          python3 -I -B -O "$C" scale "$R/airy_scale.json" ok.json "$R/airy_scale.txt" "$R/airy_scale.txt"
+          python3 -I -B -O "$C" exact "$R/gauss_bounds.txt" ok.txt
+          echo "negative controls fired"
+      - name: Working tree unchanged
+        run: test -z "$(git status --porcelain)"
+  scale:
+    name: Numerical scale values (airy_scale.py, about 8 minutes) within declared tolerances
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned dependencies
+        run: python3 -m pip install --disable-pip-version-check -r requirements.txt
+      - name: Run airy_scale.py in a fresh copy and compare with declared tolerances
+        run: |
+          set -e
+          D="$RUNNER_TEMP/scale"; mkdir -p "$D/results"; cp -R code "$D/"; cd "$D"
+          python3 -I -B -O code/airy_scale.py --output results/airy_scale.json > results/airy_scale.txt
+          cat results/airy_scale.txt
+          python3 -I -B -O "$GITHUB_WORKSPACE/tools/compare_outputs.py" scale "$GITHUB_WORKSPACE/results/airy_scale.json" results/airy_scale.json "$GITHUB_WORKSPACE/results/airy_scale.txt" results/airy_scale.txt

@@ -1,0 +1,15 @@
+{
+  "F_P_1": 1.5443925603,
+  "F_P_1_coarse": 1.5443925603,
+  "cantelli_0_100": 2.156223,
+  "cantelli_100_200": 0.000463,
+  "cantelli_remainder_estimate_beyond_200": 0.000179,
+  "cantelli_total_estimate": 2.1569,
+  "int_1_over_1_plus_lambda": "6.797295991",
+  "tolerances": {
+    "F_P_1": 1e-08,
+    "cantelli": 0.0001,
+    "lambda_integral": 1e-08
+  },
+  "certified": false
+}

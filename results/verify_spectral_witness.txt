@@ -1,0 +1,15 @@
+Spectral witness verification. mpmath 1.3.0
+Exact polynomial, residues, moment degrees 0..4: PASS
+First unprotected scalar degree 5: -9765
+r=0: exact continuum test grid, lattice checks PASS; first mixed witness -152685/524288
+r=1: exact continuum test grid, lattice checks PASS; first mixed witness -152685/2097152
+r=2: exact continuum test grid, lattice checks PASS; first mixed witness -152685/16777216
+r=3: exact continuum test grid, lattice checks PASS; first mixed witness -458055/1073741824
+Signed log witness. Rows use finite product degree n; columns use lower differences r=0,1,2,3.
+ 5  -0.1956846538387488  0.003950239018265509  -2.831875540055684e-5  6.809537296888534e-8
+10  -0.1835663630967774  0.003821868023915202  -2.784018220189665e-5  6.749794692157931e-8
+20  -0.1831923579709788  0.003817820630104805  -2.782492962564615e-5  6.747880219281692e-8
+40  -0.1831919928615687  0.003817816676398028  -2.782491472115746e-5  6.747878348182669e-8
+80  -0.1831919928612205  0.003817816676394257  -2.782491472114325e-5  6.747878348180884e-8
+Maximum analytic truncation bound at n=80, r<=3: 6.88029e-24
+Independent signed-resolvent quadrature at n=12: absolute agreement <1e-35, 45 and 70 decimal digits.

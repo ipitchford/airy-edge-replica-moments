@@ -1,0 +1,350 @@
+{
+ "schemaVersion": "1.0",
+ "provenance": "Compiled 2 December 2026 for 0.1.0-candidate from the research bundle, the internal AI-assisted review, the AI-assisted adversarial review and audit (Codex, gpt-6-astra), the fix list, refs.bib, PRIOR_ART.md, REVIEW_SUMMARY.md and the paper (Sections 1 and 8). It records scrutiny performed, not historical priority.",
+ "contributionMap": [
+  {
+   "claim": "The Airy integer moments of Z(b) do not determine its law (scalar indeterminacy)",
+   "unit": "statement",
+   "paperLocation": "Theorem 1 with r = 0; Corollary 8",
+   "searches": [
+    {
+     "date": "2026-12-02",
+     "corpus": "web search and Semantic Scholar citations of Janssen-Mirbabayi-Zograf (internal review), plus the reference lists of the works read",
+     "query": "Airy moment problem JT gravity uniqueness; replica trick indeterminate Stieltjes Airy point process; works citing Janssen-Mirbabayi-Zograf 2021"
+    },
+    {
+     "date": "2026-12-02",
+     "corpus": "the cited works read at the passages used; Crossref and arXiv records for all 19 references",
+     "query": "Borodin-Gorin indeterminacy remark p. 2; Gorin-Nicoletti App. A; Ostrovska-Turan Thm 2.1; Bertoin-Biane-Yor Thm 1.1; Berg Thms 3.4-3.5; JJS Thm 2.2.1; van Doorn Sec 2.3; Urschel Prop 1"
+    }
+   ],
+   "closestPriorWork": "Borodin-Gorin SIGMA 2016 p. 2 (remark, no proof, marked moments); Krein-type criteria",
+   "verdict": "partially-known-cited",
+   "verdictNote": "the remark is credited and the scalar statement is called the part closest to known techniques"
+  },
+  {
+   "claim": "For every b and r a family of spectral laws with density in [1/2, 3/2] agreeing on all lattice amplitudes and correlation measures of orders 1..r, with strictly ordered Laplace transforms and different quenched free energies, detected by one amplitude with r+1 boundaries",
+   "unit": "statement",
+   "paperLocation": "Theorem 1",
+   "searches": [
+    {
+     "date": "2026-12-02",
+     "corpus": "web search and Semantic Scholar citations of Janssen-Mirbabayi-Zograf (internal review), plus the reference lists of the works read",
+     "query": "Airy moment problem JT gravity uniqueness; replica trick indeterminate Stieltjes Airy point process; works citing Janssen-Mirbabayi-Zograf 2021"
+    },
+    {
+     "date": "2026-12-02",
+     "corpus": "the cited works read at the passages used; Crossref and arXiv records for all 19 references",
+     "query": "Borodin-Gorin indeterminacy remark p. 2; Gorin-Nicoletti App. A; Ostrovska-Turan Thm 2.1; Bertoin-Biane-Yor Thm 1.1; Berg Thms 3.4-3.5; JJS Thm 2.2.1; van Doorn Sec 2.3; Urschel Prop 1"
+    }
+   ],
+   "closestPriorWork": "Ostrovska-Turan Thm 2.1; Bertoin-Biane-Yor Thm 1.1; Corwin-Hammond Thm 3.1",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "ingredients credited; the spectral statement was not found in the works read"
+  },
+  {
+   "claim": "Over laws of Z(b) alone with the Airy integer moments, the finite quenched free energies fill exactly [F_*(b), infinity), with monotone Gauss lower bounds (1.1822 and 1.29517 at b = 1)",
+   "unit": "statement",
+   "paperLocation": "Corollary 8; Section 6",
+   "searches": [
+    {
+     "date": "2026-12-02",
+     "corpus": "web search and Semantic Scholar citations of Janssen-Mirbabayi-Zograf (internal review), plus the reference lists of the works read",
+     "query": "Airy moment problem JT gravity uniqueness; replica trick indeterminate Stieltjes Airy point process; works citing Janssen-Mirbabayi-Zograf 2021"
+    },
+    {
+     "date": "2026-12-02",
+     "corpus": "the cited works read at the passages used; Crossref and arXiv records for all 19 references",
+     "query": "Borodin-Gorin indeterminacy remark p. 2; Gorin-Nicoletti App. A; Ostrovska-Turan Thm 2.1; Bertoin-Biane-Yor Thm 1.1; Berg Thms 3.4-3.5; JJS Thm 2.2.1; van Doorn Sec 2.3; Urschel Prop 1"
+    }
+   ],
+   "closestPriorWork": "Berg 2026; Jablonski-Jung-Stochel 2012; van Doorn 2016",
+   "verdict": "partially-known-cited",
+   "verdictNote": "classical extremal theory applied once indeterminacy is known"
+  },
+  {
+   "claim": "Amplitudes of all orders at lengths in an interval determine the Airy law",
+   "unit": "statement",
+   "paperLocation": "Proposition 9",
+   "searches": [
+    {
+     "date": "2026-12-02",
+     "corpus": "web search and Semantic Scholar citations of Janssen-Mirbabayi-Zograf (internal review), plus the reference lists of the works read",
+     "query": "Airy moment problem JT gravity uniqueness; replica trick indeterminate Stieltjes Airy point process; works citing Janssen-Mirbabayi-Zograf 2021"
+    },
+    {
+     "date": "2026-12-02",
+     "corpus": "the cited works read at the passages used; Crossref and arXiv records for all 19 references",
+     "query": "Borodin-Gorin indeterminacy remark p. 2; Gorin-Nicoletti App. A; Ostrovska-Turan Thm 2.1; Bertoin-Biane-Yor Thm 1.1; Berg Thms 3.4-3.5; JJS Thm 2.2.1; van Doorn Sec 2.3; Urschel Prop 1"
+    }
+   ],
+   "closestPriorWork": "Gorin-Nicoletti App. A (Props A.11, A.13)",
+   "verdict": "known-cited",
+   "verdictNote": "their characterisation restated on an interval of temperatures"
+  },
+  {
+   "claim": "Among Hermitian determinantal processes three boundaries determine the Airy law (two for real symmetric real-analytic kernels)",
+   "unit": "statement",
+   "paperLocation": "Proposition 10",
+   "searches": [
+    {
+     "date": "2026-12-02",
+     "corpus": "web search and Semantic Scholar citations of Janssen-Mirbabayi-Zograf (internal review), plus the reference lists of the works read",
+     "query": "Airy moment problem JT gravity uniqueness; replica trick indeterminate Stieltjes Airy point process; works citing Janssen-Mirbabayi-Zograf 2021"
+    },
+    {
+     "date": "2026-12-02",
+     "corpus": "the cited works read at the passages used; Crossref and arXiv records for all 19 references",
+     "query": "Borodin-Gorin indeterminacy remark p. 2; Gorin-Nicoletti App. A; Ostrovska-Turan Thm 2.1; Bertoin-Biane-Yor Thm 1.1; Berg Thms 3.4-3.5; JJS Thm 2.2.1; van Doorn Sec 2.3; Urschel Prop 1"
+    }
+   ],
+   "closestPriorWork": "Urschel et al. Prop. 1 (finite kernels)",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "continuous Airy version of the finite reconstruction; not found in the works read"
+  },
+  {
+   "claim": "Matching correlations through order r confines E log Z(b) to a window of width exp[-(1/2 - o(1)) r log r]; two-point correlations give F_q < 6.98",
+   "unit": "statement",
+   "paperLocation": "Propositions 11-12",
+   "searches": [
+    {
+     "date": "2026-12-02",
+     "corpus": "web search and Semantic Scholar citations of Janssen-Mirbabayi-Zograf (internal review), plus the reference lists of the works read",
+     "query": "Airy moment problem JT gravity uniqueness; replica trick indeterminate Stieltjes Airy point process; works citing Janssen-Mirbabayi-Zograf 2021"
+    },
+    {
+     "date": "2026-12-02",
+     "corpus": "the cited works read at the passages used; Crossref and arXiv records for all 19 references",
+     "query": "Borodin-Gorin indeterminacy remark p. 2; Gorin-Nicoletti App. A; Ostrovska-Turan Thm 2.1; Bertoin-Biane-Yor Thm 1.1; Berg Thms 3.4-3.5; JJS Thm 2.2.1; van Doorn Sec 2.3; Urschel Prop 1"
+    }
+   ],
+   "closestPriorWork": "Kuna-Lebowitz-Speer (realisability); Hough-Krishnapur-Peres-Virag Thm 7",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "not found in the works read"
+  },
+  {
+   "claim": "Explicit indeterminacy witnesses for the exponential moments of the KPZ equation",
+   "unit": "statement",
+   "paperLocation": "Section 8",
+   "searches": [
+    {
+     "date": "2026-12-02",
+     "corpus": "web search and Semantic Scholar citations of Janssen-Mirbabayi-Zograf (internal review), plus the reference lists of the works read",
+     "query": "Airy moment problem JT gravity uniqueness; replica trick indeterminate Stieltjes Airy point process; works citing Janssen-Mirbabayi-Zograf 2021"
+    },
+    {
+     "date": "2026-12-02",
+     "corpus": "the cited works read at the passages used; Crossref and arXiv records for all 19 references",
+     "query": "Borodin-Gorin indeterminacy remark p. 2; Gorin-Nicoletti App. A; Ostrovska-Turan Thm 2.1; Bertoin-Biane-Yor Thm 1.1; Berg Thms 3.4-3.5; JJS Thm 2.2.1; van Doorn Sec 2.3; Urschel Prop 1"
+    }
+   ],
+   "closestPriorWork": "Borodin-Gorin Thm 2.1 and remark p. 2",
+   "verdict": "partially-known-cited",
+   "verdictNote": "makes their remark explicit"
+  },
+  {
+   "claim": "Method: resample the top k levels with the Brownian Gibbs property and add a signed correction on a geometric ladder with Euler q-product weights, whose transform vanishes exactly at the lattice and keeps a strict sign via the Bertoin-Biane-Yor identity",
+   "unit": "method",
+   "paperLocation": "Sections 3-5",
+   "searches": [
+    {
+     "date": "2026-12-02",
+     "corpus": "web search and Semantic Scholar citations of Janssen-Mirbabayi-Zograf (internal review), plus the reference lists of the works read",
+     "query": "Airy moment problem JT gravity uniqueness; replica trick indeterminate Stieltjes Airy point process; works citing Janssen-Mirbabayi-Zograf 2021"
+    },
+    {
+     "date": "2026-12-02",
+     "corpus": "the cited works read at the passages used; Crossref and arXiv records for all 19 references",
+     "query": "Borodin-Gorin indeterminacy remark p. 2; Gorin-Nicoletti App. A; Ostrovska-Turan Thm 2.1; Bertoin-Biane-Yor Thm 1.1; Berg Thms 3.4-3.5; JJS Thm 2.2.1; van Doorn Sec 2.3; Urschel Prop 1"
+    }
+   ],
+   "closestPriorWork": "Corwin-Hammond (Gibbs property); Ostrovska-Turan (Euler weights for discrete Stieltjes classes); Bertoin-Biane-Yor (positivity)",
+   "verdict": "partially-known-cited",
+   "verdictNote": "each ingredient credited; their combination for spectral laws was not found in the works read"
+  }
+ ],
+ "sourcesReadInFull": [
+  {
+   "citation": "Janssen, O., Mirbabayi, M. and Zograf, P., Gravity as an ensemble and the moment problem, JHEP 2021(6) 184",
+   "usedFor": "the question; normalisation x = 2^(1/3) b",
+   "readWhat": "Sec. 3.2, Eq. (3.5) of the journal version",
+   "evidenceLocator": "https://doi.org/10.1007/JHEP06(2021)184",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Borodin, A. and Gorin, V., Moments match between the KPZ equation and the Airy point process, SIGMA 12 (2016) 102",
+   "usedFor": "earlier indeterminacy remark; KPZ identity",
+   "readWhat": "p. 2; Theorem 2.1; Corollary 2.4",
+   "evidenceLocator": "https://doi.org/10.3842/SIGMA.2016.102",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Gorin, V. and Nicoletti, M., Six-vertex model and random matrix distributions, Bull. AMS 62 (2025) 175-234",
+   "usedFor": "Airy Laplace integral; characterisation by mixed Laplace transforms",
+   "readWhat": "arXiv:2309.12495v3, App. A, Props. A.11 and A.13",
+   "evidenceLocator": "https://doi.org/10.1090/bull/1846",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Ostrovska, S. and Turan, M., Stieltjes classes for discrete distributions of logarithmic type, Filomat 34 (2020) 2533-2540",
+   "usedFor": "Euler q-product signed weights",
+   "readWhat": "Theorem 2.1 and its proof",
+   "evidenceLocator": "https://doi.org/10.2298/FIL2008533O",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Bertoin, J., Biane, P. and Yor, M., Poissonian exponential functionals, q-series, q-integrals, and the moment problem for log-normal distributions (2004) 45-56",
+   "usedFor": "positivity identity",
+   "readWhat": "Theorem 1.1",
+   "evidenceLocator": "https://doi.org/10.1007/978-3-0348-7943-9_3",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Corwin, I. and Hammond, A., Brownian Gibbs property for Airy line ensembles, Invent. Math. 195 (2014) 441-508",
+   "usedFor": "Brownian Gibbs property",
+   "readWhat": "Theorem 3.1 and definitions",
+   "evidenceLocator": "https://doi.org/10.1007/s00222-013-0462-3",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Berg, C., Indeterminate Stieltjes moment problems revisited, Arab. J. Math. 15 (2026) 561-571",
+   "usedFor": "Friedrichs solution; Gauss nodes",
+   "readWhat": "Sections 2-3, Eq. (8), Theorems 3.4-3.5",
+   "evidenceLocator": "https://doi.org/10.1007/s40065-025-00554-8",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Jablonski, Z. J., Jung, I. B. and Stochel, J., A non-hyponormal operator generating Stieltjes moment sequences, J. Funct. Anal. 262 (2012) 3946-3980",
+   "usedFor": "extremality of the Friedrichs solution",
+   "readWhat": "Theorem 2.2.1",
+   "evidenceLocator": "https://doi.org/10.1016/j.jfa.2012.02.006",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "van Doorn, E. A., Shell polynomials and dual birth-death processes, SIGMA 12 (2016) 049",
+   "usedFor": "N-extremal laws with prescribed smallest atom",
+   "readWhat": "Section 2.3",
+   "evidenceLocator": "https://doi.org/10.3842/SIGMA.2016.049",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Urschel, J., Brunel, V.-E., Moitra, A. and Rigollet, P., Learning determinantal point processes with moments and cycles, PMLR 70 (2017) 3511-3520",
+   "usedFor": "finite cycle reconstruction",
+   "readWhat": "Proposition 1 (arXiv:1703.00539, p. 4)",
+   "evidenceLocator": "https://proceedings.mlr.press/v70/urschel17a.html",
+   "date": "2026-12-02"
+  }
+ ],
+ "limitationTriage": [
+  {
+   "limitation": "Size of the free-energy shift not quantified",
+   "closingQuestion": "Is there an explicit lower bound on W_r or on the constructed shift?",
+   "triedOrSearched": "Lemma 3 constants inspected; non-explicit by construction",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "requires explicit Gibbs constants",
+   "whyNotClosedNow": "requires explicit Gibbs constants"
+  },
+  {
+   "limitation": "Optimal exponent in Proposition 11",
+   "closingQuestion": "Is -1/2 sharp?",
+   "triedOrSearched": "Stirling-level argument only",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "no lower-bound construction",
+   "whyNotClosedNow": "no lower-bound construction"
+  },
+  {
+   "limitation": "Two boundaries for general Hermitian kernels; real non-analytic kernels",
+   "closingQuestion": "Do two boundaries suffice?",
+   "triedOrSearched": "triangle argument needs order three",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "beyond this version",
+   "whyNotClosedNow": "beyond this version"
+  },
+  {
+   "limitation": "Sharper two-point bound about 2.16 is numerical",
+   "closingQuestion": "Is there a certified all-x upper bound on the Airy number variance?",
+   "triedOrSearched": "attempted: exact-variance integral computed numerically (airy_scale.py)",
+   "estimatedCost": "days",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "needs a rigorous variance bound for all x",
+   "whyNotClosedNow": "needs a rigorous variance bound for all x"
+  },
+  {
+   "limitation": "beta = 1 and beta = 4 edges",
+   "closingQuestion": "Does the construction extend?",
+   "triedOrSearched": "Lemma 3 uses the beta = 2 Brownian Gibbs property",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "no Gibbs property used here for other beta",
+   "whyNotClosedNow": "no Gibbs property used here for other beta"
+  },
+  {
+   "limitation": "Alternative laws not derived from a gravitational action",
+   "closingQuestion": "Can such laws arise from an action?",
+   "triedOrSearched": "stated in Sections 1 and 8",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "outside the mathematical scope",
+   "whyNotClosedNow": "outside the mathematical scope"
+  },
+  {
+   "limitation": "Lemma 2(b) misstated for perturbed laws (AI-assisted adversarial review)",
+   "closingQuestion": "Is the corrected statement right?",
+   "triedOrSearched": "restated with an extra factor 3/2 for perturbed laws",
+   "estimatedCost": "hours",
+   "cheap": true,
+   "decision": "CLOSED",
+   "reasonOpen": "",
+   "whyNotClosedNow": ""
+  },
+  {
+   "limitation": "Original checks used assert",
+   "closingQuestion": "Do the checks survive python -O?",
+   "triedOrSearched": "explicit check(); negative control exits 1 under -O",
+   "estimatedCost": "hours",
+   "cheap": true,
+   "decision": "CLOSED",
+   "reasonOpen": "",
+   "whyNotClosedNow": ""
+  },
+  {
+   "limitation": "Literature check limited to the cited works and a citation search",
+   "closingQuestion": "Would a wider search change attribution?",
+   "triedOrSearched": "all cited works read at the passages used",
+   "estimatedCost": "library time",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "priority claimed only relative to the works read",
+   "whyNotClosedNow": "priority claimed only relative to the works read"
+  }
+ ],
+ "extensionScout": {
+  "by": "the internal review and the lead",
+  "date": "2026-12-02",
+  "proposals": [
+   "sharper certified two-point bound via exact count variance",
+   "higher Gauss bounds (four and five moments)",
+   "quantify the free-energy shift",
+   "two-boundary minimality, non-analytic kernels, beta = 1, 4",
+   "Carlson framing of replica continuation",
+   "Airy free energy for scale"
+  ],
+  "actions": [
+   "attempted: numerical value about 2.16, not certified; open problem (4)",
+   "not attempted: needs four- and five-point correlators",
+   "not landed: constants non-explicit; Remark 6",
+   "open problems (3), (5)",
+   "done: Remark 7",
+   "done: numerical F_q(1) about 1.544"
+  ]
+ }
+}

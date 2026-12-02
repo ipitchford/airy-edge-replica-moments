@@ -1,0 +1,4 @@
+Airy quenched free energy F_P(1) = 1.5443925603 (n=300: 1.5443925603)
+Cantelli integral with exact count variance: [0,100] = 2.156223, [100,200] = 0.000463, estimated remainder beyond 200 = 0.000179, total about 2.1569
+int_0^oo dx/(1+lambda(x)) = 6.797295991 (cutoff 640, 30 digits: 6.797295987)
+airy_scale: ALL CHECKS PASSED (numerical, not certified)

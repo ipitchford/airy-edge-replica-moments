@@ -1,0 +1,127 @@
+{
+ "title": "What integer replicas determine at the Airy edge of JT gravity",
+ "upload_type": "publication",
+ "publication_type": "preprint",
+ "description": "<p><strong>Unrefereed research candidate.</strong> <em>Equal-length and lattice replica amplitudes do not fix the quenched free energy; continuum amplitudes do.</em> The replica trick computes the average logarithm of a random partition function Z from its integer moments, which is justified only if those moments determine the law of Z (the Stieltjes moment problem). Janssen, Mirbabayi and Zograf asked whether, in the low-temperature Airy limit of Jackiw&ndash;Teitelboim (JT) gravity, where every multi-boundary amplitude is known exactly, the integer moments determine the law of Z; the moments grow too fast for Carleman's condition and the question was left open.</p><p><strong>Results.</strong> They do not. For every inverse temperature b and every finite order r there is a one-parameter family of random spectra, each with density between 1/2 and 3/2 relative to the Airy ensemble, that agree on every integer moment of Z(b), on every mixed amplitude with boundary lengths in bN, and on all spectral correlation measures of orders 1 to r, but whose quenched free energies differ; one amplitude with r+1 boundaries, one of them of length outside bN, separates them. Over all laws of the single variable Z(b) with the Airy integer moments, the finite quenched free energies fill exactly a half-line [F<sub>*</sub>(b), &infin;); Gauss quadrature gives computable lower bounds (1.18, then 1.295, at b = 1). Conversely, amplitudes of all orders at a continuum of boundary lengths determine the Airy law; three boundaries suffice among Hermitian determinantal processes; matching correlations through order r confines the expected logarithm to a window of width exp[&minus;(1/2&minus;o(1)) r log r]; and two-point correlations alone give F<sub>q</sub> &lt; 6.98. The construction resamples the top levels using the Brownian Gibbs property of the Airy line ensemble and adds a signed correction on a geometric ladder of heights whose weights are Euler's q-product coefficients; an identity of Bertoin, Biane and Yor gives the sign on the logarithm.</p><p><strong>Limits.</strong> The alternative spectra are mathematical constructions, not derived from any gravitational action; the size of their free-energy shift is not quantified. The Airy ensemble itself has one definite quenched free energy (about 1.544 at b = 1, a numerical value, not certified), and the gravitational amplitudes at all boundary lengths determine it. Results are for the unitary (&beta; = 2) Airy edge only. A sharper two-point bound of about 2.16 is numerical only.</p><p><strong>Contents.</strong> The paper (LaTeX source and PDF); three Python scripts (exact rational and mpmath checks of the finite identities and signs, Gauss-quadrature bounds and the constant 6.98, and numerical scale values with declared tolerances) with recorded outputs; an output comparator; the bibliography; a machine-readable index; a prior-art note; a research-gate record; a review summary; a replay receipt and SHA-256 sums.</p><p><strong>Assurance.</strong> Written proofs; scripts check signs, indices and constants only. Internal AI-assisted review: a Claude review panel in five roles (one combined agent), an AI-assisted adversarial review of the original by Codex (gpt-6-astra) and its audit of the revision, one revision round with a bounded extension attempt, a lead proof audit, and a clean replay with a negative control. This is not peer review, independent reproduction or formal verification. Creator: Anonymous. Text CC0-1.0; code MIT.</p>",
+ "creators": [
+  {
+   "name": "Anonymous"
+  }
+ ],
+ "access_right": "open",
+ "license": "cc-zero",
+ "version": "0.1.0-candidate",
+ "publication_date": "2026-12-02",
+ "keywords": [
+  "JT gravity",
+  "replica trick",
+  "Stieltjes moment problem",
+  "Airy point process",
+  "quenched free energy",
+  "random matrices",
+  "determinantal point processes"
+ ],
+ "notes": "Code (*.py and the CI workflow) is MIT; prose, manuscript, data, results and records are CC0-1.0.",
+ "related_identifiers": [
+  {
+   "identifier": "https://github.com/ipitchford/airy-edge-replica-moments/tree/v0.1.0-candidate",
+   "relation": "isSupplementTo",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://evidencepress.org/releases/airy-edge-replica-moments/",
+   "relation": "isDocumentedBy",
+   "scheme": "url"
+  },
+  {
+   "identifier": "10.1007/JHEP06(2021)184",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.3842/SIGMA.2016.102",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1090/bull/1846",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.2298/FIL2008533O",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1007/978-3-0348-7943-9_3",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1007/s40065-025-00554-8",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1016/j.jfa.2012.02.006",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.3842/SIGMA.2016.049",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1007/s10955-007-9393-y",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1007/s00222-013-0462-3",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1007/s00220-007-0409-x",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1093/ptep/ptab090",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1214/154957806000000078",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1007/JHEP03(2021)073",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1103/ft96-b212",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "arXiv:1903.11115",
+   "relation": "references",
+   "scheme": "arxiv"
+  },
+  {
+   "identifier": "arXiv:2609.16113",
+   "relation": "references",
+   "scheme": "arxiv"
+  },
+  {
+   "identifier": "arXiv:2607.07617",
+   "relation": "references",
+   "scheme": "arxiv"
+  }
+ ]
+}

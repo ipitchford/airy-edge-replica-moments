@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it using these metadata."
+type: software
+title: "What integer replicas determine at the Airy edge of JT gravity"
+abstract: "Unrefereed research candidate. In the low-temperature Airy limit of JT gravity, the integer moments of the partition function Z(b) do not determine its law: for every b and every finite order r there are random spectra agreeing on every lattice amplitude and on all level correlations of orders 1 to r but with different quenched free energies. Over laws of Z(b) alone the compatible free energies fill a half-line with computable lower bounds (1.18, then 1.295, at b = 1). Amplitudes at a continuum of boundary lengths determine the Airy law; three boundaries suffice among Hermitian determinantal processes; fixing correlations through order r confines the expected logarithm to a window of width exp[-(1/2 - o(1)) r log r], and two-point correlations alone give F_q < 6.98."
+authors:
+  - name: "Anonymous"
+version: "0.1.0-candidate"
+date-released: "2026-12-02"
+doi: "10.5281/zenodo.24747834"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24747834"
+    description: "This version"
+  - type: doi
+    value: "10.5281/zenodo.24747833"
+    description: "All versions (concept DOI)"
+repository-code: "https://github.com/ipitchford/airy-edge-replica-moments"
+url: "https://evidencepress.org/releases/airy-edge-replica-moments/"
+license: CC0-1.0
+keywords:
+  - JT gravity
+  - replica trick
+  - Stieltjes moment problem
+  - Airy point process
+  - quenched free energy
+preferred-citation:
+  type: article
+  title: "What integer replicas determine at the Airy edge of JT gravity"
+  authors:
+    - name: "Anonymous"
+  year: 2026
+  doi: "10.5281/zenodo.24747834"
+  publisher:
+    name: "Zenodo"
+  notes: "Version 0.1.0-candidate; unrefereed"
